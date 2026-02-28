@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClaudeMonitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="panel">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="header__title">ClaudeMonitor</h1>
+      <div class="header__actions">
+        <button class="icon-btn" id="settingsBtn" title="Settings">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6.5 1L7.1 3.1C7.5 3.2 7.9 3.4 8.2 3.6L10.2 2.8L11.7 5.4L10 6.7C10 7.1 10 7.5 10 7.9L11.7 9.2L10.2 11.8L8.2 11C7.9 11.2 7.5 11.4 7.1 11.5L6.5 13.6H3.5L2.9 11.5C2.5 11.4 2.1 11.2 1.8 11L-.2 11.8L-1.7 9.2L0 7.9C0 7.5 0 7.1 0 6.7L-1.7 5.4L-.2 2.8L1.8 3.6C2.1 3.4 2.5 3.2 2.9 3.1L3.5 1H6.5Z" transform="translate(3 1)" stroke="currentColor" stroke-width="1.2" fill="none"/>
+            <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Usage View -->
+    <main class="content" id="usageView">
+      <!-- Progress Ring -->
+      <div class="ring-container">
+        <svg class="ring" viewBox="0 0 120 120">
+          <circle class="ring__bg" cx="60" cy="60" r="52"/>
+          <circle class="ring__fill" id="ringFill" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ring__text">
+          <span class="ring__count" id="ringCount">0</span>
+          <span class="ring__label" id="ringLabel">/ 225</span>
+          <span class="ring__sub" id="ringRemaining">225 remaining</span>
+        </div>
+      </div>
+
+      <!-- Mode Indicator -->
+      <div class="mode-indicator" id="modeIndicator">
+        Counting: API Calls
+      </div>
+
+      <!-- Claude Code Section -->
+      <section class="usage-section">
+        <div class="usage-section__header">
+          <span class="usage-section__title">Claude Code</span>
+          <span class="badge badge--auto">AUTO</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-bar__fill" id="codeBar" style="width: 0%"></div>
+        </div>
+        <div class="usage-section__stats">
+          <span id="codeCount">0 / 225</span>
+          <span class="reset-timer" id="codeReset">Window: --</span>
+        </div>
+      </section>
+
+      <!-- Claude.ai Section -->
+      <section class="usage-section">
+        <div class="usage-section__header">
+          <span class="usage-section__title">Claude.ai</span>
+          <span class="badge badge--manual">MANUAL</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-bar__fill" id="aiBar" style="width: 0%"></div>
+        </div>
+        <div class="usage-section__stats">
+          <span id="aiCount">0 / 225</span>
+          <span class="reset-timer" id="aiReset">Window: --</span>
+        </div>
+        <div class="manual-controls">
+          <button class="btn btn--sm" id="aiDecrement">-</button>
+          <button class="btn btn--sm" id="aiIncrement">+</button>
+          <button class="btn btn--sm btn--ghost" id="aiResetBtn">Reset</button>
+        </div>
+      </section>
+
+      <!-- Safe to Start Indicator -->
+      <div class="safe-indicator">
+        <span class="safe-indicator__label">Safe to start a long task?</span>
+        <div class="safe-indicator__badge" id="safeBadge">YES - 100% remaining</div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <span class="footer__timestamp" id="lastScan">Last update: --</span>
+        <button class="btn btn--sm btn--ghost" id="rescanBtn">Rescan</button>
+      </footer>
+    </main>
+
+    <!-- Settings View -->
+    <main class="content content--hidden" id="settingsView">
+      <h2 class="settings-title">Settings</h2>
+
+      <div class="setting-group">
+        <label class="setting-label">Plan Tier</label>
+        <select class="setting-input" id="planTier">
+          <option value="1x">Pro (1x) - 45 msgs / 5h</option>
+          <option value="5x">Max 5x - 225 msgs / 5h</option>
+          <option value="20x">Max 20x - 900 msgs / 5h</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Claude Code Limit</label>
+        <input type="number" class="setting-input" id="codeLimitInput" min="1" max="9999">
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Claude.ai Limit</label>
+        <input type="number" class="setting-input" id="aiLimitInput" min="1" max="9999">
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Window (hours)</label>
+        <input type="number" class="setting-input" id="windowHours" min="1" max="24" step="0.5">
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Count Mode</label>
+        <select class="setting-input" id="countMode">
+          <option value="api_calls">API Calls (accurate)</option>
+          <option value="human_turns">Human Turns (simple)</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Notification Thresholds</label>
+        <div class="threshold-checks">
+          <label class="checkbox-label"><input type="checkbox" id="thresh50" value="50"> 50%</label>
+          <label class="checkbox-label"><input type="checkbox" id="thresh75" value="75"> 75%</label>
+          <label class="checkbox-label"><input type="checkbox" id="thresh90" value="90"> 90%</label>
+          <label class="checkbox-label"><input type="checkbox" id="thresh100" value="100"> 100%</label>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="notificationsEnabled"> Enable Notifications
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="launchOnLogin"> Launch on Login
+        </label>
+      </div>
+
+      <div class="settings-actions">
+        <button class="btn btn--primary" id="saveSettings">Save</button>
+        <button class="btn btn--ghost" id="backBtn">Back</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="ring.js"></script>
+  <script src="components/claude-code.js"></script>
+  <script src="components/claude-ai.js"></script>
+  <script src="components/safe-indicator.js"></script>
+  <script src="components/settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

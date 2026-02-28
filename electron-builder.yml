@@ -1,0 +1,46 @@
+appId: com.divergentinc.claude-monitor
+productName: ClaudeMonitor
+copyright: Copyright 2026 Laurent de Laroche Souvestre
+
+directories:
+  output: dist
+  buildResources: assets
+
+files:
+  - src/**/*
+  - assets/**/*
+  - "!**/*.map"
+
+mac:
+  category: public.app-category.developer-tools
+  icon: assets/icons/app-icon.icns
+  target:
+    - target: dmg
+      arch: [universal]
+    - target: zip
+      arch: [universal]
+  hardenedRuntime: true
+  extendInfo:
+    LSUIElement: true
+
+win:
+  icon: assets/icons/app-icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  oneClick: true
+  allowToChangeInstallationDirectory: false
+  createDesktopShortcut: false
+
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
