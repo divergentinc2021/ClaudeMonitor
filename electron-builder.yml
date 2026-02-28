@@ -16,9 +16,9 @@ mac:
   icon: assets/icons/app-icon.icns
   target:
     - target: dmg
-      arch: [universal]
+      arch: [arm64, x64]
     - target: zip
-      arch: [universal]
+      arch: [arm64, x64]
   hardenedRuntime: true
   extendInfo:
     LSUIElement: true
